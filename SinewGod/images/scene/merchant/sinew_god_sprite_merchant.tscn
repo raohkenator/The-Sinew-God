@@ -13,8 +13,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Animation" id="Animation_gf3jg"]
-resource_name = "relaxed_loop"
+[sub_resource type="Animation" id="Animation_12m1f"]
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -28,8 +28,8 @@ tracks/0/keys = {
 "values": [&"relaxed_loop"]
 }
 
-[sub_resource type="Animation" id="Animation_12m1f"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_gf3jg"]
+resource_name = "relaxed_loop"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -55,7 +55,7 @@ _data = {
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals"]
 position = Vector2(26, -165)
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_lkect")
 animation = &"relaxed_loop"
 autoplay = "relaxed_loop"
