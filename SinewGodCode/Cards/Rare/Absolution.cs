@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using SinewGod.SinewGodCode.Cards;
 
 namespace SinewGod.SinewGodCode.Cards.Rare;
@@ -26,7 +27,7 @@ public class Absolution() : SinewGodCard(4,
                 List<PowerModel> powers = enemy.Powers
                     .Where(static power => power.GetTypeForAmount(power.Amount) == PowerType.Buff)
                     .ToList();
-                foreach (PowerModel power in powers)
+                foreach (var power in powers.Where(Filter))
                     await PowerCmd.Remove(power);
             }
         }
@@ -49,4 +50,6 @@ public class Absolution() : SinewGodCard(4,
     {
         EnergyCost.UpgradeBy(-1);
     }
+    
+    bool Filter(PowerModel power) => power is not ImpaledPower || power is not SandpitPower;
 }
