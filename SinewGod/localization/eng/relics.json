@@ -12,7 +12,7 @@
   "SINEWGOD-EYE_OF_NEWT_JAR.description": "Whenever you lose HP, gain [blue]{RegenPower:diff()}[/blue] [gold]Regen[/gold].",
   "SINEWGOD-EYE_OF_NEWT_JAR.flavor": "",
   "SINEWGOD-EYE_OF_NEWT_JAR.title": "Eye of Newt Jar",
-  "SINEWGOD-GREATER_AUTHORITY_SINEW.description": "Start each combat with [blue]1[/blue] [gold]Strength[/gold].\nWhenever you lose HP in combat, gain [blue]1[/blue] [gold]Strength[/gold].\nGain {energyPrefix:energyIcons(1)} at the start of each turn.",
+  "SINEWGOD-GREATER_AUTHORITY_SINEW.description": "Start each combat with [blue]1[/blue] [gold]Strength[/gold].\nThe first power you play each combat is free.\nWhenever you lose HP in combat, gain [blue]1[/blue] [gold]Strength[/gold].",
   "SINEWGOD-GREATER_AUTHORITY_SINEW.flavor": "",
   "SINEWGOD-GREATER_AUTHORITY_SINEW.title": "Greater Authority: Sinew",
   "SINEWGOD-HOLY_GREATSWORD.description": "Start each combat with [blue]{StrengthPower:diff()}[/blue] [gold]Strength[/gold].",
