@@ -9,36 +9,25 @@ namespace SinewGod.SinewGodCode.Cards.Common;
 
 public class BoneNeedles() : SinewGodCard(0,
     CardType.Attack, CardRarity.Common,
-    TargetType.AnyEnemy)
+    TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(1, ValueProp.Move),
-        new RepeatVar(2)
+        new DamageVar(5, ValueProp.Move),
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        ArgumentNullException.ThrowIfNull(play.Target);
+        ArgumentNullException.ThrowIfNull(CombatState);
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .WithHitCount(DynamicVars.Repeat.IntValue)
             .FromCard(this, play)
-            .Targeting(play.Target)
+            .TargetingAllOpponents(CombatState)
             .Execute(choiceContext);
-        IEnumerable<BoneNeedles> boneNeedles = Owner.PlayerCombatState!.AllCards.OfType<BoneNeedles>();
-        foreach (BoneNeedles needle in boneNeedles)
-            needle.BuffFromCardPlay();
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Repeat.UpgradeValueBy(1M);
-    }
-
-    private void BuffFromCardPlay()
-    {
-        RepeatVar repeat = DynamicVars.Repeat;
-        repeat.BaseValue += 1;
+        DynamicVars.Damage.UpgradeValueBy(3M);
     }
 }

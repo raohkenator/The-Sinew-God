@@ -10,7 +10,7 @@ using SinewGod.SinewGodCode.Cards;
 
 namespace SinewGod.SinewGodCode.Cards.Uncommon;
 
-public class Momentum() : SinewGodCard(2,
+public class Momentum() : SinewGodCard(3,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)
 {

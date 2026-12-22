@@ -20,8 +20,7 @@ public class UnstableMutation() : SinewGodCard(1,
         CardPlay play)
     {
         CardSelectorPrefs prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, 1);
-        CardModel? card = (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Hand.GetPile(Owner), Owner, prefs,
-            Filter)).FirstOrDefault();
+        CardModel? card = (await CardSelectCmd.FromCombatPile(choiceContext, PileType.Hand.GetPile(Owner), Owner, prefs, Filter)).FirstOrDefault();
         if (card != null)
         {
             CardCmd.Enchant<Slither>(card, 1);
@@ -35,5 +34,5 @@ public class UnstableMutation() : SinewGodCard(1,
         EnergyCost.UpgradeBy(-1);
     }
     
-    bool Filter(CardModel c) => c is { Enchantment: not null, Type: CardType.Attack or CardType.Skill or CardType.Power };
+    private static bool Filter(CardModel c) => c is { Enchantment: null, Type: CardType.Attack or CardType.Skill or CardType.Power };
 }

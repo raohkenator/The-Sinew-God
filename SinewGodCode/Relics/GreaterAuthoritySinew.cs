@@ -19,18 +19,14 @@ public class GreaterAuthoritySinew() : SinewGodRelic
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1M)];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromPower<StrengthPower>(),
-        HoverTipFactory.Static(StaticHoverTip.Energy)
-    ];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
     
     public override async Task AfterRoomEntered(AbstractRoom room)
     {
         if (room is not CombatRoom)
             return;
-        await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Owner.Creature,
-            DynamicVars["StrengthPower"].BaseValue, Owner.Creature, null);
+        await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Owner.Creature, DynamicVars["StrengthPower"].BaseValue, Owner.Creature, null);
+        await PowerCmd.Apply<FreePowerPower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 1M, Owner.Creature, null);
     }
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
@@ -39,10 +35,5 @@ public class GreaterAuthoritySinew() : SinewGodRelic
         if (target != Owner.Creature || result.UnblockedDamage <= 0)
             return;
         await PowerCmd.Apply<StrengthPower>(choiceContext, target, 1M, Owner.Creature, null);
-    }
-
-    public override decimal ModifyMaxEnergy(Player player, decimal amount)
-    {
-        return player != Owner ? amount : amount + 1;
     }
 }
