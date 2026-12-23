@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -63,7 +64,7 @@ public class SplitPower() : SinewGodPower
 
     private void TryAddReplay(CardModel card, int amount)
     {
-        if (card.Owner != this.Owner.Player)
+        if (card.Owner != this.Owner.Player && card.Type != CardType.Attack)
             return;
         card.BaseReplayCount += amount;
     }

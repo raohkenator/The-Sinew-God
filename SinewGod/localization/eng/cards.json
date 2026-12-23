@@ -155,7 +155,7 @@
   "SINEWGOD-SLIME_STRIKE.title": "Slime Strike",
   "SINEWGOD-SPARE_BIOMASS.description": "If you lost HP this turn, gain {Energy:energyIcons()}\nLose {HpLoss:diff()} HP.",
   "SINEWGOD-SPARE_BIOMASS.title": "Spare Biomass",
-  "SINEWGOD-SPLIT.description": "Lose {HpLoss:diff()} HP.\nALL your cards gain [gold]Replay[/gold] 1.",
+  "SINEWGOD-SPLIT.description": "Lose {HpLoss:diff()} HP.\nALL your attack gain [gold]Replay[/gold] 1.",
   "SINEWGOD-SPLIT.title": "Split",
   "SINEWGOD-SPRAY_BLOOD.description": "Lose 3 HP.\nApply {PoisonPower:diff()} [gold]Poison[/gold] to ALL enemies.",
   "SINEWGOD-SPRAY_BLOOD.title": "Spray Blood",
